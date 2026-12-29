@@ -8,11 +8,15 @@ A free yoga app with an animated guide. Pick a routine, follow the timer for a f
 
 ## What is inside
 
-Grounding, Bedtime, Wake up, Anxiety relief, Calmness and Energy. Each one has ten routines, from about 3 to 12 minutes, and all of them are open from the start. You can also build your own from the 45 poses, keep favorites, and play rain, waves or a hum in the background.
+* 73 routines in eight sets: Grounding, Bedtime, Wake up, Anxiety relief, Calmness, Energy, Chair yoga and For athletes
+* Eight breathing exercises and eight quiet sits, each for as long as you want
+* Seven plans that run from 5 to 21 days, one routine a day
+* Make me one: a new routine from how long you have, what you need and where you are
+* 62 poses, your own routines, favorites, and rain, waves or a hum in the background
 
 ## How it is made
 
-Plain HTML, CSS and JavaScript with no build step. `js/poses.js` describes each pose by joint positions, `js/figure.js` draws the guide and animates her between poses, `js/paths.js` holds the routines, `js/player.js` runs a routine, and `js/store.js` keeps progress and the optional Google account.
+Plain HTML, CSS and JavaScript with no build step. `js/poses.js` describes each pose by joint positions, `js/figure.js` draws the guide and animates her between poses, `js/paths.js` holds the routines, `js/more.js` the breathing, sits, plans and routine maker, `js/player.js` runs a routine, and `js/store.js` keeps progress and the optional Google account.
 
 To run it on a computer: `python3 -m http.server`, then open the address it prints.
 

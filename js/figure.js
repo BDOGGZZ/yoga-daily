@@ -19,9 +19,9 @@ const solve = p => {
   const hL = [hip[0] - hw, hip[1]], hR = [hip[0] + hw, hip[1]];
   const aL = ik(sL, p.aL, ARM, 1), aR = ik(sR, p.aR, ARM, 1), lL = ik(hL, p.lL, LEG, -1), lR = ik(hR, p.lR, LEG, -1);
   const f = p.f || [0, 0], tL = pt(lL[1], f[0], 9), tR = pt(lR[1], f[1], 9);
-  return [hip, mid, sh, head, sL, ...aL, sR, ...aR, hL, ...lL, tL, hR, ...lR, tR, [sw, p.wall ? 1 : 0], [p.top ? 1 : 0, p.hw ? 1 : 0]].flat();
+  return [hip, mid, sh, head, sL, ...aL, sR, ...aR, hL, ...lL, tL, hR, ...lR, tR, [p.seat ? 1 : 0, 0], [sw, p.wall ? 1 : 0], [p.top ? 1 : 0, p.hw ? 1 : 0]].flat();
 };
-const mirror = v => v.map((n, i) => i < v.length - 4 && i % 2 === 0 ? 240 - n : n);
+const mirror = v => v.map((n, i) => i < v.length - 6 && i % 2 === 0 ? 240 - n : n);
 /* figures off the screen rest, and nothing is redrawn unless it moved */
 const eye = 'IntersectionObserver' in window ? new IntersectionObserver(l => l.forEach(e => e.target.fig && (e.target.fig.vis = e.isIntersecting))) : null;
 const put = (n, k, v) => { const c = n.c_ ||= {}; if (c[k] !== v) { c[k] = v; n.setAttribute(k, v) } };
@@ -32,14 +32,14 @@ class Figure {
     this.el = el; this.o = o; this.flip = false; this.id = ++uid;
     const s = this.svg = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", "0 0 240 176"); s.setAttribute("class", "fig"); s.setAttribute("aria-hidden", "true");
-    s.innerHTML = `<rect class="mtop" x="72" y="10" width="96" height="162" rx="8"/><path class="wall" d="M156 8V164"/><rect class="mat" x="22" y="159" width="196" height="7" rx="3.5"/>
+    s.innerHTML = `<rect class="mtop" x="72" y="10" width="96" height="162" rx="8"/><path class="wall" d="M156 8V164"/><path class="seat" d="M80 74V158M80 124H126M124 124V158"/><rect class="mat" x="22" y="159" width="196" height="7" rx="3.5"/>
       <path class="leg far" data-k="lL"/><path class="foot far" data-k="fL"/><path class="arm far" data-k="aL"/>
       <path class="neck" data-k="nk"/><path class="hips" data-k="hp"/><path class="torso" data-k="to"/>
       <path class="leg" data-k="lR"/><path class="foot" data-k="fR"/>
       <g data-k="hd"><circle class="bun" r="5.2"/><circle class="hair" r="11.4"/><circle class="face" r="9.4"/></g>
       <path class="arm" data-k="aR"/>`;
     this.k = {}; s.querySelectorAll("[data-k]").forEach(n => this.k[n.dataset.k] = n);
-    this.mt = s.querySelector(".mtop"); this.wl = s.querySelector(".wall"); this.mat = s.querySelector(".mat");
+    this.mt = s.querySelector(".mtop"); this.wl = s.querySelector(".wall"); this.st = s.querySelector(".seat"); this.mat = s.querySelector(".mat");
     el.replaceChildren(s); s.fig = this; this.vis = true; eye?.observe(s); this.cur = solve(pose); this.draw(this.cur);
   }
   draw(v) {
@@ -55,8 +55,8 @@ class Figure {
     const [b, h, f] = k.hd.children, sd = this.mir ? -1 : 1, off = (1 - front) * sd;
     put(b, "cx", (-9 * off).toFixed(1)); put(b, "cy", (-7 - 5 * front).toFixed(1));
     put(f, "cx", (2.6 * off).toFixed(1)); put(f, "cy", (2.2).toFixed(1));
-    for (const [n, o] of [[this.mt, top], [this.mat, 1 - top], [this.wl, wall]]) if (n.o_ !== o) n.style.opacity = n.o_ = o;
-    put(this.wl, "transform", this.mir ? "translate(240 0) scale(-1 1)" : "");
+    for (const [n, o] of [[this.mt, top], [this.mat, 1 - top], [this.wl, wall], [this.st, v[v.length - 6]]]) if (n.o_ !== o) n.style.opacity = n.o_ = o;
+    const m = this.mir ? "translate(240 0) scale(-1 1)" : ""; put(this.wl, "transform", m); put(this.st, "transform", m);
   }
   to(pose, ms = 1100, flip = false) {
     cancelAnimationFrame(this.raf); this.mir = flip;

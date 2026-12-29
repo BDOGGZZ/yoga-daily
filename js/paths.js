@@ -71,7 +71,24 @@ window.PATHS = [
   ["Fast sun", "A sun salute with some speed, twice.", [3, 0, 3, 0], 4, [["reach", 8], ["fold", 10], ["plank", 15], ["cobra", 10], ["downdog", 20], ["reach", 8], ["fold", 10], ["plank", 20], ["cobra", 10], ["downdog", 20], ["star", 20]]],
   ["Full fire", "The big one. Take breaks when you want.", [3, 0, 3, 0], 5, [["star", 20], ["chair", 30], ["crescent", 25], ["warrior2", 25], ["revwarrior", 20], ["lungetwist", 25], ["plank", 30], ["locust", 20], ["boat", 25], ["bridge", 30], ["child", 40]]],
   ["Balance and power", "Steady first, then strong.", [3, 0, 3, 0], 4, [["tree", 25], ["crescent", 25], ["warrior2", 25], ["chair", 25], ["boat", 25], ["star", 20]]],
-  ["Quick heat", "Warm in under three minutes.", [3, 0, 3, 0], 3, [["star", 20], ["chair", 25], ["plank", 20], ["downdog", 20], ["star", 20]]]] }
+  ["Quick heat", "Warm in under three minutes.", [3, 0, 3, 0], 3, [["star", 20], ["chair", 25], ["plank", 20], ["downdog", 20], ["star", 20]]]] },
+{ id: "chair", n: "Chair yoga", line: "Stay seated. Good for class, work, planes and sore days.", c: "#8a6a1c", d: "#5e4710", ink: "#fff", hero: ["chairreach", "chairtwist", "chairfold", "chairopen"], when: null,
+  l: [
+  ["Three minute reset", "Between classes or meetings.", [4, 0, 4, 0], 3, [["chairsit", 20], ["chairreach", 20], ["chairtwist", 20], ["chairfold", 25]]],
+  ["Screen shoulders", "Undo the hunch.", [4, 0, 4, 0], 3, [["chairneck", 25], ["chaircat", 15], ["chaircow", 15], ["chaircat", 15], ["chaircow", 15], ["chairopen", 30], ["chairreach", 20]]],
+  ["Seated hips", "For long car rides and long days.", [4, 0, 5, 0], 3, [["chairsit", 20], ["chairfour", 35], ["chairleg", 30], ["chairfold", 35]]],
+  ["Calm at your desk", "Quiet enough that nobody will notice.", [4, 0, 6, 0], 6, [["chairsit", 40], ["chairneck", 25], ["chairfold", 40], ["chairsit", 30]]],
+  ["Wake up in your seat", "For first period.", [3, 0, 3, 0], 3, [["chairreach", 20], ["chairtwist", 20], ["chaircow", 15], ["chaircat", 15], ["chairleg", 20], ["chairreach", 20]]],
+  ["Full chair flow", "Every joint, no floor.", [4, 0, 5, 0], 4, [["chairsit", 25], ["chairneck", 25], ["chaircat", 15], ["chaircow", 15], ["chairreach", 20], ["chairtwist", 30], ["chairopen", 30], ["chairfour", 35], ["chairleg", 30], ["chairfold", 45]]]] },
+{ id: "sport", n: "For athletes", line: "Warm up, loosen up and recover around practice and games.", c: "#0f6b5c", d: "#08473d", ink: "#fff", hero: ["halfsplit", "lungetwist", "dogsplit", "pigeon"], when: null,
+  l: [
+  ["Warm up flow", "Moving stretches before you play.", [3, 0, 3, 0], 3, [["cat", 12], ["cow", 12], ["downdog", 25], ["dogsplit", 15], ["lungetwist", 20], ["squat", 20], ["reach", 15]]],
+  ["Runner's legs", "Calves, hamstrings and hips.", [4, 0, 4, 0], 3, [["wallcalf", 30], ["lowlunge", 30], ["halfsplit", 35], ["fold", 35], ["pigeon", 40]]],
+  ["Shoulders and chest", "For throwing, swimming and lifting.", [4, 0, 4, 0], 3, [["wallfold", 35], ["thread", 35], ["puppy", 40], ["camel", 20], ["child", 40]]],
+  ["Core and balance", "Control that carries over.", [3, 0, 3, 0], 3, [["plank", 25], ["sideplank", 20], ["birddog", 25], ["tree", 30], ["boat", 25], ["bridge", 30]]],
+  ["Deep hips", "For skaters, lifters and anyone who sits.", [4, 0, 6, 0], 4, [["lowlunge", 40], ["halfsplit", 40], ["squat", 40], ["pigeon", 55], ["butterfly", 50], ["happybaby", 40]]],
+  ["Legs up recovery", "Right after a hard day.", [4, 0, 6, 0], 5, [["wallcalf", 25], ["seatfold", 50], ["twist", 40], ["legswall", 120], ["rest", 60]]],
+  ["Back care", "Gentle and strong for your spine.", [4, 0, 5, 0], 4, [["cat", 20], ["cow", 20], ["birddog", 25], ["locust", 20], ["child", 40], ["bridge", 30], ["kneeschest", 40]]]] }
 ];
 /* the same routines as plain objects the rest of the app uses */
 window.ROUTINES = PATHS.flatMap(p => p.l.map(([n, why, pat, rounds, seq], i) => ({ id: p.id + "-" + i, p, n, why, pat, rounds, seq })));

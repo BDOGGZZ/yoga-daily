@@ -14,6 +14,7 @@ const Amb = window.Amb = { on: null, start(k) { this.stop(); if (!k || k === "of
   stop() { const a = this.on; if (!a) return; this.on = null; try { const t = ac.currentTime; a.out.gain.cancelScheduledValues(t); a.out.gain.setValueAtTime(a.out.gain.value, t); a.out.gain.linearRampToValueAtTime(0, t + 1.2); a.stop.forEach(s => s.stop(t + 1.3)) } catch (e) {} } };
 const buzz = n => { try { navigator.vibrate?.(n) } catch (e) {} };
 const I = window.ICON = {
+  wind: '<svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 10-3-3M3 13h15a3 3 0 11-3 3M3 17h7a2.3 2.3 0 11-2.3 2.3"/></svg>', spark: '<svg viewBox="0 0 24 24"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM19 17v4M17 19h4"/></svg>', steps: '<svg viewBox="0 0 24 24"><path d="M4 19h4v-5h4V9h4V4h4"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7a4.3 4.3 0 017.5 2.8C19.5 15.4 12 20 12 20z"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg>',
@@ -25,7 +26,7 @@ const I = window.ICON = {
   pose: '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 9v5.5M12 10l-5 3.5M12 10l5 3.5M12 14.500c-3 0-6 1-7.5 4h15c-1.500-3-4.500-4-7.5-4"/></svg>',
   you: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.5-6s6.700 2 7.5 6"/></svg>',
   down: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>' };
-window.info = (rt, k = S().len) => { const steps = rt.seq.flatMap(([id, s]) => { const h = Math.max(8, Math.round(s * k)); return POSES[id].side ? [{ t: "pose", id, s: h, side: 1 }, { t: "pose", id, s: h, side: 2 }] : [{ t: "pose", id, s: h }] });
+window.info = (rt, k = S().len) => { if (rt.only) return { ...rt, steps: [], ids: [], min: Math.max(1, Math.round((rt.only === "sit" ? rt.sec : rt.pat.reduce((a, b) => a + b) * rt.rounds) / 60)) }; const steps = rt.seq.flatMap(([id, s]) => { const h = Math.max(8, Math.round(s * k)); return POSES[id].side ? [{ t: "pose", id, s: h, side: 1 }, { t: "pose", id, s: h, side: 2 }] : [{ t: "pose", id, s: h }] });
   const sec = (S().breath ? rt.pat.reduce((a, b) => a + b) * rt.rounds + 3 : 0) + steps.reduce((a, x) => a + x.s + (x.side === 2 ? 4 : 6), 0);
   return { ...rt, steps, min: Math.max(1, Math.round(sec / 60)), ids: [...new Set(rt.seq.map(x => x[0]))] } };
 
@@ -33,7 +34,7 @@ let P = null;
 const box = $("#play");
 const Player = window.Player = {
   open(rt) { const inf = info(rt), path = rt.p; this.close(true);
-    P = { path, info: inf, steps: [...(S().breath ? [{ t: "breath" }] : []), ...inf.steps], at: -1, paused: false, active: 0, from: document.activeElement };
+    P = { path, info: inf, steps: rt.only ? [{ t: rt.only, s: rt.sec }] : [...(S().breath ? [{ t: "breath" }] : []), ...inf.steps], at: -1, paused: false, active: 0, from: document.activeElement };
     P.total = P.steps.length; box.hidden = false; box.className = "p-" + path.id; $("#app").inert = true; document.body.classList.add("playing");
     paint(path, box); history.pushState({ play: 1 }, "");
     box.innerHTML = `<div class="pbar"><button class="ib" data-a="quit" aria-label="Leave routine">${I.x}</button><div class="prog" role="progressbar" aria-label="Routine progress" aria-valuemin="0" aria-valuemax="100">${P.steps.map(() => "<i><b></b></i>").join("")}</div><button class="ib" data-a="voice"></button></div><div class="stage"></div>`;
@@ -55,13 +56,15 @@ const controls = () => `<div class="ctl"><button class="ib big" data-a="prev" ar
 const go = n => { if (!P) return; n = Math.max(0, n); if (n >= P.steps.length) return finish();
   const st = P.cur = P.steps[n]; const fwd = n > P.at; P.at = n; P.t = 0; P.said = ""; if (P.paused) pause(false);
   const pc = Math.round(n / P.total * 100), b = $(".prog", box); [...b.children].forEach((x, i) => x.firstChild.style.width = i < n ? "100%" : "0"); b.setAttribute("aria-valuenow", pc);
-  st.t === "breath" ? breath() : pose(st) };
+  st.t === "breath" ? breath() : st.t === "sit" ? sit(st) : pose(st) };
 
 const breath = () => { const { pat, rounds } = P.info; P.fig = null; P.lead = 3;
   stage().className = "stage s-breath";
-  stage().innerHTML = `<h2>First, breathe</h2><p class="sub">Follow the circle for ${rounds} breaths.</p><div class="orb"><i></i><i></i><i></i><b aria-live="off">Get ready</b></div><p class="cnt" id="cnt"></p>${controls()}`;
-  speak("First, breathe. " + (pat[2] > pat[0] ? "Let each breath out be longer than the breath in." : "Follow the circle.")) };
+  stage().innerHTML = `<h2>${P.info.only ? P.info.n : "First, breathe"}</h2><p class="sub">Follow the circle for ${rounds} breaths.</p><div class="orb"><i></i><i></i><i></i><b aria-live="off">Get ready</b></div><p class="cnt" id="cnt"></p>${controls()}`;
+  speak((P.info.only ? "" : "First, breathe. ") + (pat[2] > pat[0] ? "Let each breath out be longer than the breath in." : "Follow the circle.")) };
 
+/* a quiet sit: words come and go, the rest is silence */
+const sit = st => { P.fig = null; P.lead = 4; P.line = -1; P.bells = 0; const s = stage(); s.className = "stage s-pose s-sit"; s.innerHTML = `<div class="view"><div class="disc"></div><div class="figbox"></div></div><div class="info"><div class="ring" role="timer"><b></b></div><p class="say" aria-live="off">Get comfortable</p></div>${controls()}`; P.fig = new Figure($(".figbox", s), POSES[P.info.id === "quiet-scan" || P.info.id === "quiet-thanks" ? "rest" : "easyseat"]); chime(396, .14, 3) };
 const pose = st => { const p = POSES[st.id], flip = st.side === 2; P.lead = flip ? 4 : 6; const s = stage(), nx = P.steps[P.at + 1];
   if (!P.fig || !P.fig.svg.isConnected) { s.className = "stage s-pose"; s.innerHTML = `<div class="view"><div class="disc"></div><div class="figbox"></div></div><div class="info"></div>${controls()}`; const f0 = $(".figbox", s); P.fig = new Figure(f0, POSES[P.path.id === "fire" || P.path.id === "wake" ? "mountain" : "easyseat"]) }
   P.fig.to(p, 1300, flip);
@@ -77,6 +80,10 @@ const tick = () => { if (!P || P.over) return; const now = Date.now(), dt = Math
     const [w, left, f, i] = phase(t); const e = i === 0 ? f : i === 1 ? 1 : i === 2 ? 1 - f : 0; orb.style.setProperty("--b", (e * e * (3 - 2 * e)).toFixed(3));
     $("b", orb).innerHTML = `${w}<em>${Math.ceil(left)}</em>`; $("#cnt").textContent = `Breath ${Math.floor(t / cyc) + 1} of ${P.info.rounds}`;
     const id = Math.floor(t / cyc) + "" + i; if (P.said !== id) { P.said = id; if (t < cyc) speak(w); if (i === 0 || i === 2) buzz(12) } return }
+  if (st.t === "sit") { const n = $(".ring b", box), L = P.info.lines; if (t < 0) return; P.active += dt; const left = st.s - t; if (left <= 0) { chime(396, .16, 4); buzz(40); return go(P.at + 1) }
+    const x = Math.ceil(left), c = Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); if (n.textContent !== c) n.textContent = c; if (P.info.bell && Math.floor(t / P.info.bell) > P.bells) { P.bells = Math.floor(t / P.info.bell); chime(528, .1, 2.5) }
+    /* the last stretch is always quiet */
+    const i = Math.min(L.length - 1, Math.floor(t / (st.s * .9 / L.length))); if (i !== P.line) { P.line = i; const e = $(".say", box); e.textContent = L[i]; e.classList.remove("in"); void e.offsetWidth; e.classList.add("in"); speak(L[i]) } const e = (1 - Math.cos(t / 10 * Math.PI * 2)) / 2; $(".disc", box).style.transform = `scale(${(1 + e * .06).toFixed(3)})`; return }
   const ring = $(".ring", box), n = $("b", ring), br = $(".br", box);
   if (t < 0) { ring.classList.add("lead"); const x = Math.ceil(-t); if (n.textContent !== x + "") n.textContent = x; br.textContent = "Get into position"; return }
   if (ring.classList.contains("lead")) { ring.classList.remove("lead"); chime(396, .12) } P.active += dt;
@@ -87,7 +94,7 @@ const tick = () => { if (!P || P.over) return; const now = Date.now(), dt = Math
 const finish = () => { P.over = true; setTimeout(() => P?.over && Amb.stop(), 6000); const min = Math.max(1, Math.round(P.active / 60)), first = !Store.on(Store.day()); Store.finish(P.info.id, min); const k = Store.streak();
   [...$(".prog", box).children].forEach(x => x.firstChild.style.width = "100%"); const s = stage(); s.className = "stage s-end";
   s.innerHTML = `<div class="view"><div class="disc"></div><div class="figbox"></div></div><h2>Nicely done</h2><p class="sub">${P.info.n}, ${min} ${min === 1 ? "minute" : "minutes"}</p>${App.week()}
-   <p class="stk">${first ? (k === 1 ? "Day 1 of a new streak." : "That makes " + k + " days in a row.") : "You already practiced today. This one is a bonus."}</p><div class="end"><button class="btn" data-a="done">Done</button>${Store.user ? "" : `<button class="btn flat" data-a="gsave">Save my streak with Google</button>`}</div>`;
+   ${Store.moved ? `<p class="stk">${Store.moved.at >= Store.moved.of ? "You finished " + Store.moved.n + "." : Store.moved.n + ", day " + Store.moved.at + " of " + Store.moved.of + " done."}</p>` : ""}<p class="stk">${first ? (k === 1 ? "Day 1 of a new streak." : "That makes " + k + " days in a row.") : "You already practiced today. This one is a bonus."}</p><div class="end"><button class="btn" data-a="done">Done</button>${Store.user ? "" : `<button class="btn flat" data-a="gsave">Save my streak with Google</button>`}</div>`;
   const f = new Figure($(".figbox", s), POSES.easyseat); setTimeout(() => f.to(POSES.heart, 1200), 400); chime(528); speak("Nicely done."); P.wl?.release?.().catch(() => {}); $('[data-a="done"]', s).focus({ preventScroll: true }) };
 
 box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !P) return; const a = b.dataset.a;

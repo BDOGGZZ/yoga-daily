@@ -118,3 +118,11 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--fg);width:100%;max-wi
 :root:not([data-theme=light]) .prog b{background:var(--tx)}
 }
 .hd{display:flex;align-items:center;gap:8px}.hd h2{flex:1}.hrt[aria-pressed=true] svg{fill:#e2553f;stroke:#e2553f}.snd{display:grid;gap:8px;padding:12px 0 6px}.snd>span{font-weight:600}.snd .seg button{flex:1;text-align:center;padding:0 6px}
+.fig .seat{stroke:var(--soft);stroke-width:6;opacity:0}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.ways button{border-radius:22px;background:var(--card);padding:15px 16px;text-align:left}.ways svg{width:26px;height:26px;margin-bottom:8px}.ways b{display:block;font:600 18px/1.2 Gabarito,sans-serif}.ways span{color:var(--soft);font-size:15px}
+.pcard{display:block;border-radius:24px;background:var(--card);padding:18px;margin-top:14px!important;border-left:8px solid var(--c)}.pcard b{font:600 20px/1.2 Gabarito,sans-serif}.pcard p{margin:4px 0}.pcard>span,.pin span{color:var(--soft);font-size:15.5px}.pin{display:block;width:100%;text-align:left}.pin b,.pin span{display:block}.mtr{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0}.mtr i{display:block;height:100%;background:var(--c);border-radius:4px}.pcard .btns{margin-top:12px}.pcard .btn{border:0;min-height:48px;background:var(--fg);color:var(--bg);font-size:17px}.pcard .rt{border-top:1px solid var(--line);margin-top:4px;padding-bottom:0}
+.br1{padding:14px 0!important}.pat{display:flex;gap:3px;height:9px;margin-top:9px;max-width:230px}.pat i{border-radius:3px;background:var(--c)}.pat .p1,.pat .p3{opacity:.4}.pat .p2{opacity:.72}.dotq{flex:none!important;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,var(--c) 0 32%,transparent 33%),color-mix(in srgb,var(--c) 28%,var(--bg))}.rt .dotq+div{flex:1}.br1>div{flex:1}
+.wrapc{flex-wrap:wrap;margin:0;padding:0;overflow:visible}.btns.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns.two .btn{width:100%}
+.s-sit .say{font-size:22px;line-height:1.4;max-width:26ch;margin:6px auto 0;min-height:5.6em;text-wrap:balance}@media(prefers-reduced-motion:no-preference){.say.in{animation:sayin 1.4s ease-out}@keyframes sayin{from{opacity:0}}}
+#tabs button{max-width:150px}
+.btns.two .btn{margin:0;min-height:48px}

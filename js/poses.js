@@ -85,5 +85,25 @@ legswall: { n: "Legs Up the Wall", wall: 1, hip: [140, 150], t: 180, hd: 180, aL
 rest: { n: "Final Rest", ...TOP, hip: [120, 94], aL: [89, 91], aR: [151, 91, -1], lL: [104, 158, 0], lR: [136, 158, 0], f: [120, 60],
   do: "Lie on your back and let everything go heavy. There is nothing to do here.", easy: "Put a pillow under your knees and a blanket on top.", q: ["What is your job in Final Rest?", "Let everything go heavy", "Tighten every muscle", "Plan your day"] }
 };
+const CH = { seat: 1, hip: [100, 113], t: -90, aL: [128, 106], aR: [124, 108], lL: [135, 114, 137, 153], lR: [131, 115, 133, 154] };
+Object.assign(P, {
+camel: { n: "Camel", hip: [112, 118], t: -104, c: 6, hd: -128, aL: [80, 110, 82, 132], aR: [76, 112, 78, 133], lL: [116, 150, 85, 153], lR: [112, 151, 80, 154], f: [180, 180], do: "Kneel tall with your hands on your lower back. Lift your chest up and lean back a little.", easy: "Keep your hands on your hips and look forward." },
+halfsplit: { n: "Half Split", side: 1, hip: [88, 119], t: -8, hd: 14, aL: [136, 154, 0], aR: [132, 155, 0], lL: [92, 150, 60, 153], lR: [148, 150, 0], f: [180, -70], do: "From a low lunge, slide your hips back and straighten your front leg. Fold until you feel a mild stretch.", easy: "Bend your front knee and put your hands on books." },
+dogsplit: { n: "Three Legged Dog", side: 1, hip: [112, 92], t: 50, hd: 72, aL: [171, 153], aR: [167, 154], lL: [87, 151], lR: [56, 60, 0], f: [0, 200], do: "From Downward Dog, reach one leg up and back. Keep both arms strong.", easy: "Lift the leg just a little." },
+hero: { n: "Kneeling Seat", hip: [92, 137], t: -90, aL: [122, 134], aR: [118, 136], lL: [124, 150, 92, 153], lR: [121, 151, 88, 154], f: [180, 180], do: "Sit back on your heels with your hands on your thighs. Grow tall.", easy: "Sit on a pillow between your heels." },
+sideplank: { n: "Side Plank", side: 1, hip: [116, 126], t: -20, hd: -16, aL: [158, 155, 0], aR: [160, 70, 0], lL: [56, 150, 0], lR: [54, 147, 0], f: [70, 70], do: "From Plank, roll onto one hand and stack your feet. Reach your top arm up.", easy: "Lower your bottom knee to the floor." },
+wallcalf: { n: "Wall Calf Stretch", side: 1, wall: 1, hip: [98, 98], t: -62, aL: [153, 66], aR: [151, 72], lL: [118, 121, 112, 153], lR: [62, 152, 0], do: "Hands on a wall, one foot back. Press your back heel down.", easy: "Step your back foot closer." },
+wallfold: { n: "Wall Half Dog", wall: 1, hip: [72, 92], t: 2, hd: 4, aL: [153, 93, 0], aR: [151, 95, 0], lL: [76, 154, 0], lR: [72, 154, 0], do: "Hands on a wall at hip height. Walk back and fold until your back is flat.", easy: "Put your hands higher on the wall." },
+chairsit: { n: "Tall Seat", ...CH, do: "Sit near the front of your chair with your feet flat. Grow tall and relax your shoulders.", easy: "Lean on the back of the chair." },
+chairneck: { n: "Chair Neck Release", ...CH, hd: -52, do: "Let your head tip gently forward and to one side, then the other. Go slowly.", easy: "Make the movement tiny." },
+chairreach: { n: "Chair Reach", ...CH, aL: [106, 30, 0], aR: [100, 29, 0], do: "Breathe in and reach both arms up. Keep your seat heavy.", easy: "Reach one arm at a time." },
+chaircat: { n: "Chair Cat", ...CH, t: -84, c: 11, hd: -18, do: "Hands on your knees. Breathe out and round your back.", easy: "Go halfway." },
+chaircow: { n: "Chair Cow", ...CH, t: -86, c: -8, hd: -108, do: "Breathe in, lift your chest and look slightly up.", easy: "Keep looking forward." },
+chairfold: { n: "Chair Forward Fold", ...CH, t: 12, c: -5, hd: 62, aL: [142, 152, 0], aR: [138, 153, 0], do: "Fold over your legs and let your head and arms hang.", easy: "Rest your forearms on your thighs." },
+chairtwist: { n: "Chair Twist", side: 1, ...CH, aL: [126, 98], aR: [82, 92], do: "Turn toward the back of your chair and hold it. Sit taller each time you breathe in.", easy: "Turn less and look forward." },
+chairopen: { n: "Chair Chest Opener", ...CH, t: -96, c: -6, hd: -104, aL: [84, 108], aR: [80, 109], do: "Reach your hands behind you and hold the seat or the back. Lift your chest.", easy: "Put your hands on your hips instead." },
+chairleg: { n: "Chair Leg Stretch", side: 1, ...CH, lR: [133, 112, 165, 111], f: [0, -70], do: "Straighten one leg in front of you and pull your toes back.", easy: "Rest your heel on the floor." },
+chairfour: { n: "Chair Hip Opener", side: 1, ...CH, t: -78, lR: [128, 122, 140, 106], f: [0, -20], do: "Rest one ankle on your other knee. Lean forward until your hip feels a stretch.", easy: "Cross your legs at the ankles." }
+});
 for (const [k, p] of Object.entries(P)) p.id = k;
 })();
