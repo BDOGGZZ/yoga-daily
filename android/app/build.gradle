@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'io.github.bdoggzz.yogadaily'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'io.github.bdoggzz.yogadaily'
+    minSdk 23
+    targetSdk 36
+    versionCode((System.getenv('BUILD_NO') ?: '1') as int)
+    versionName '1.0'
+  }
+  signingConfigs { release {
+    storeFile file(System.getenv('KEY_FILE') ?: 'missing.p12')
+    storePassword System.getenv('KEY_PASS')
+    keyAlias 'yoga'
+    keyPassword System.getenv('KEY_PASS')
+  } }
+  buildTypes { release { signingConfig signingConfigs.release } }
+  lint { abortOnError false; checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }

@@ -1,0 +1,65 @@
+/* The six collections. Each routine: title, why, breath pattern [in, hold, out, hold], breath rounds, then [pose, seconds]. Two sided poses run once per side. */
+window.PATHS = [
+{ id: "ground", n: "Grounding", line: "Slow standing poses that help you feel steady and present.", c: "#2f7a4d", d: "#1d5434", ink: "#fff", hero: ["mountain", "goddess", "squat", "tree"], when: [11, 17],
+  l: [
+  ["Feel your feet", "Notice the floor holding you up.", [4, 0, 4, 0], 4, [["mountain", 30], ["reach", 20], ["fold", 30], ["mountain", 20], ["easyseat", 30]]],
+  ["Steady legs", "Wake up your legs and sink your weight down.", [4, 0, 5, 0], 4, [["mountain", 20], ["chair", 20], ["fold", 30], ["goddess", 25], ["child", 40]]],
+  ["Hands and knees", "Four points on the floor, slow spine.", [4, 0, 4, 0], 4, [["tabletop", 20], ["cat", 15], ["cow", 15], ["cat", 15], ["cow", 15], ["birddog", 20], ["child", 45]]],
+  ["Like a tree", "Balance teaches you to be right here.", [4, 0, 6, 0], 4, [["mountain", 25], ["tree", 30], ["fold", 30], ["squat", 25], ["easyseat", 40]]],
+  ["Low and close", "Stay near the ground the whole time.", [4, 0, 6, 0], 5, [["child", 40], ["lowlunge", 30], ["squat", 30], ["butterfly", 45], ["seatfold", 45]]],
+  ["Warrior roots", "Strong legs, relaxed face.", [4, 0, 4, 0], 4, [["mountain", 20], ["warrior2", 30], ["triangle", 30], ["goddess", 25], ["fold", 35], ["child", 40]]],
+  ["Five senses", "In each pose, notice one thing you can see, hear or feel.", [4, 0, 6, 0], 5, [["easyseat", 40], ["cat", 20], ["cow", 20], ["lowlunge", 30], ["tree", 30], ["seatfold", 45], ["rest", 60]]],
+  ["Rooted flow", "Everything from this set, joined together.", [4, 0, 6, 0], 5, [["mountain", 30], ["chair", 25], ["fold", 30], ["warrior2", 30], ["triangle", 30], ["tree", 30], ["squat", 30], ["child", 45], ["rest", 60]]]] },
+{ id: "sleep", n: "Bedtime", line: "Soft, low poses to wind down. You can do most of it in bed.", c: "#3d3b93", d: "#272562", ink: "#fff", hero: ["child", "legswall", "recbutterfly", "rest"], when: [20, 4],
+  l: [
+  ["Dim the day", "Turn the lights low and slow down.", [4, 0, 6, 0], 5, [["easyseat", 30], ["neck", 20], ["child", 60], ["rest", 60]]],
+  ["Unwind your back", "Let go of sitting and standing all day.", [4, 0, 6, 0], 5, [["cat", 20], ["cow", 20], ["child", 60], ["kneeschest", 40], ["twist", 40]]],
+  ["Heavy legs", "Give tired legs a rest.", [4, 0, 6, 0], 5, [["butterfly", 45], ["seatfold", 60], ["legswall", 90], ["rest", 60]]],
+  ["Soft hips", "Slow stretches with long breaths out.", [4, 0, 7, 0], 5, [["puppy", 40], ["pigeon", 45], ["happybaby", 40], ["recbutterfly", 75]]],
+  ["Moon breath", "Mostly breathing, a little moving.", [4, 2, 6, 0], 7, [["heart", 60], ["seatside", 25], ["child", 60], ["rest", 75]]],
+  ["In bed yoga", "Do this one under the blanket.", [4, 0, 6, 0], 5, [["kneeschest", 45], ["happybaby", 40], ["twist", 45], ["recbutterfly", 60], ["rest", 75]]],
+  ["Quiet mind", "Long holds, nothing to figure out.", [4, 0, 7, 0], 6, [["child", 75], ["sphinx", 45], ["thread", 40], ["legswall", 90], ["rest", 90]]],
+  ["Lights out", "The full wind down.", [4, 0, 7, 0], 6, [["neck", 25], ["cat", 20], ["cow", 20], ["child", 60], ["pigeon", 45], ["seatfold", 60], ["twist", 45], ["legswall", 90], ["rest", 120]]]] },
+{ id: "wake", n: "Wake up", line: "Gentle stretches that shake off sleep and get you moving.", c: "#ffb61f", d: "#cf8a00", t: "#855500", ink: "#2a1b3d", hero: ["reach", "sidebend", "cow", "lowlunge"], when: [4, 11],
+  l: [
+  ["First stretch", "Say good morning to your spine.", [4, 0, 4, 0], 3, [["child", 25], ["cat", 15], ["cow", 15], ["cat", 15], ["cow", 15], ["reach", 20]]],
+  ["Open the curtains", "Stretch your sides and breathe deep.", [4, 0, 4, 0], 3, [["mountain", 15], ["reach", 20], ["sidebend", 20], ["fold", 25], ["halflift", 15], ["reach", 20]]],
+  ["Half sun salute", "A classic morning loop, done three times.", [4, 0, 4, 0], 3, [["reach", 12], ["fold", 15], ["halflift", 12], ["reach", 12], ["fold", 15], ["halflift", 12], ["reach", 12], ["fold", 15], ["mountain", 20]]],
+  ["Good morning hips", "Loosen up after lying still.", [4, 0, 4, 0], 3, [["tabletop", 15], ["downdog", 30], ["lowlunge", 25], ["squat", 25], ["reach", 20]]],
+  ["Bright chest", "Open your chest and stand taller.", [4, 0, 4, 0], 3, [["cow", 20], ["sphinx", 30], ["cobra", 20], ["downdog", 30], ["sidebend", 20], ["star", 20]]],
+  ["Sun salute", "The full flow, nice and slow.", [4, 0, 4, 0], 3, [["mountain", 12], ["reach", 12], ["fold", 15], ["halflift", 12], ["plank", 15], ["cobra", 15], ["downdog", 30], ["fold", 15], ["reach", 15], ["mountain", 15]]],
+  ["Desk day prep", "Get ready for a day of sitting.", [4, 0, 4, 0], 3, [["neck", 15], ["seatside", 20], ["seattwist", 25], ["downdog", 30], ["crescent", 20], ["chair", 20], ["reach", 20]]],
+  ["Rise and shine", "Everything from this set, joined together.", [4, 0, 4, 0], 4, [["child", 20], ["cat", 15], ["cow", 15], ["downdog", 30], ["lowlunge", 25], ["warrior2", 25], ["sidebend", 20], ["star", 20], ["fold", 25], ["reach", 20]]]] },
+{ id: "ease", n: "Anxiety relief", line: "Long breaths out and supported shapes for when your mind is racing.", c: "#13758a", d: "#0b4f5e", ink: "#fff", hero: ["heart", "child", "butterfly", "legswall"], when: [17, 20],
+  l: [
+  ["One slow breath", "Breathe out longer than you breathe in.", [4, 0, 6, 0], 6, [["heart", 45], ["child", 60], ["heart", 30]]],
+  ["Drop your shoulders", "Worry often sits in the neck and shoulders.", [4, 0, 6, 0], 5, [["easyseat", 25], ["neck", 25], ["seatside", 25], ["cat", 20], ["cow", 20], ["child", 50]]],
+  ["Hold and let go", "Feel supported by the floor.", [4, 0, 6, 0], 6, [["child", 60], ["thread", 35], ["puppy", 40], ["heart", 40]]],
+  ["Count with me", "Steady counting gives your mind one job.", [4, 4, 4, 4], 5, [["easyseat", 30], ["seattwist", 30], ["seatfold", 50], ["rest", 60]]],
+  ["Shake it loose", "Move a little, then settle.", [4, 0, 6, 0], 5, [["star", 20], ["goddess", 20], ["fold", 40], ["squat", 30], ["child", 60]]],
+  ["Feet up", "A resting shape you can use any time.", [4, 0, 7, 0], 6, [["butterfly", 45], ["kneeschest", 40], ["legswall", 90], ["rest", 60]]],
+  ["Right here", "Use your body to come back to now.", [4, 0, 6, 0], 6, [["mountain", 30], ["tree", 25], ["fold", 40], ["lowlunge", 25], ["child", 60], ["heart", 40]]],
+  ["Safe and steady", "The full settling practice.", [4, 0, 7, 0], 7, [["heart", 40], ["neck", 25], ["cat", 20], ["cow", 20], ["puppy", 40], ["child", 60], ["bridge", 30], ["twist", 40], ["legswall", 90], ["rest", 90]]]] },
+{ id: "calm", n: "Calmness", line: "An even, unhurried pace for a quiet and clear head.", c: "#7a55c4", d: "#543690", ink: "#fff", hero: ["easyseat", "seattwist", "pigeon", "butterfly"], when: null,
+  l: [
+  ["Settle in", "Arrive, sit and do very little.", [5, 0, 5, 0], 5, [["easyseat", 40], ["seatside", 25], ["seattwist", 25], ["butterfly", 45]]],
+  ["Even breath", "Same count in, same count out.", [5, 0, 5, 0], 7, [["heart", 40], ["cat", 20], ["cow", 20], ["child", 50]]],
+  ["Slow waves", "Let each move last a whole breath.", [5, 0, 5, 0], 5, [["cat", 20], ["cow", 20], ["puppy", 35], ["sphinx", 40], ["child", 45]]],
+  ["Unhurried hips", "Stay longer and push less.", [5, 0, 5, 0], 5, [["lowlunge", 35], ["pigeon", 50], ["butterfly", 50], ["seatfold", 45]]],
+  ["Clear water", "Let thoughts float past while you hold still.", [4, 4, 4, 4], 6, [["easyseat", 45], ["thread", 35], ["bridge", 30], ["twist", 40], ["rest", 60]]],
+  ["Standing still", "Calm works on your feet too.", [5, 0, 5, 0], 5, [["mountain", 40], ["sidebend", 25], ["tree", 35], ["triangle", 30], ["fold", 45]]],
+  ["Quiet back", "Ease your spine in every direction.", [5, 0, 5, 0], 5, [["cat", 20], ["cow", 20], ["sphinx", 45], ["child", 45], ["seattwist", 30], ["kneeschest", 45]]],
+  ["Still lake", "The full calm practice.", [5, 0, 5, 0], 7, [["heart", 45], ["seatside", 25], ["puppy", 40], ["pigeon", 50], ["seatfold", 50], ["bridge", 30], ["recbutterfly", 75], ["rest", 90]]]] },
+{ id: "fire", n: "Energy", line: "Stronger, faster flows to warm up and feel powerful.", c: "#cf3a1d", d: "#93240e", ink: "#fff", hero: ["star", "warrior2", "crescent", "chair"], when: null,
+  l: [
+  ["Spark", "A quick one to get warm.", [3, 0, 3, 0], 4, [["star", 20], ["chair", 20], ["fold", 15], ["star", 20], ["goddess", 20], ["reach", 15]]],
+  ["Power legs", "Legs are your biggest engine.", [3, 0, 3, 0], 4, [["chair", 25], ["halflift", 15], ["crescent", 25], ["goddess", 25], ["squat", 20], ["star", 20]]],
+  ["Strong middle", "Turn on your core.", [3, 0, 3, 0], 4, [["birddog", 20], ["plank", 25], ["downdog", 20], ["climber", 15], ["boat", 20], ["child", 25]]],
+  ["Warrior run", "Move from one warrior to the next.", [3, 0, 3, 0], 4, [["crescent", 25], ["warrior2", 25], ["revwarrior", 20], ["triangle", 25], ["downdog", 25]]],
+  ["Lift off", "Back and shoulders join in.", [3, 0, 3, 0], 4, [["locust", 20], ["cobra", 15], ["plank", 20], ["downdog", 25], ["chair", 25], ["bridge", 30]]],
+  ["Twist and burn", "Wring out and reset.", [3, 0, 3, 0], 4, [["star", 20], ["lungetwist", 25], ["plank", 25], ["climber", 20], ["boat", 25], ["fold", 25]]],
+  ["Fast sun", "A sun salute with some speed, twice.", [3, 0, 3, 0], 4, [["reach", 8], ["fold", 10], ["plank", 15], ["cobra", 10], ["downdog", 20], ["reach", 8], ["fold", 10], ["plank", 20], ["cobra", 10], ["downdog", 20], ["star", 20]]],
+  ["Full fire", "The big one. Take breaks when you want.", [3, 0, 3, 0], 5, [["star", 20], ["chair", 30], ["crescent", 25], ["warrior2", 25], ["revwarrior", 20], ["lungetwist", 25], ["plank", 30], ["locust", 20], ["boat", 25], ["bridge", 30], ["child", 40]]]] }
+];
+/* the same routines as plain objects the rest of the app uses */
+window.ROUTINES = PATHS.flatMap(p => p.l.map(([n, why, pat, rounds, seq], i) => ({ id: p.id + "-" + i, p, n, why, pat, rounds, seq })));
