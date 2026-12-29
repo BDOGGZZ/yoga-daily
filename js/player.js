@@ -5,8 +5,16 @@ let ac;
 const chime = (f = 528, v = .16, len = 1.8) => { if (!S().sound) return; try { ac ||= new (window.AudioContext || webkitAudioContext)(); ac.resume(); const t = ac.currentTime;
   [1, 2.01, 3.02].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v / (i * 2 + 1), t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len / (i + 1)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len) }) } catch (e) {} };
 const speak = t => { try { speechSynthesis.cancel(); if (!S().voice) return; const u = new SpeechSynthesisUtterance(t); u.rate = .92; u.lang = "en-US"; speechSynthesis.speak(u) } catch (e) {} };
+/* rain, waves or a low hum, made on the spot so there is nothing to download */
+const Amb = window.Amb = { on: null, start(k) { this.stop(); if (!k || k === "off") return; try { ac ||= new (window.AudioContext || webkitAudioContext)(); ac.resume(); const out = ac.createGain(), stop = []; out.gain.setValueAtTime(0, ac.currentTime); out.gain.linearRampToValueAtTime(k === "hum" ? .06 : .16, ac.currentTime + 3); out.connect(ac.destination);
+    if (k === "hum") [110, 165, 220.7].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = [1, .5, .3][i]; o.connect(g).connect(out); o.start(); stop.push(o) });
+    else { const n = ac.sampleRate * 4, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; l = k === "ocean" ? (l + .02 * w) / 1.02 : l * .6 + w * .4; d[i] = k === "ocean" ? l * 3.5 : l } const m = ac.sampleRate / 4 | 0; for (let i = 0; i < m; i++) d[i] = d[i] * (i / m) + d[n - m + i] * (1 - i / m); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - m) / ac.sampleRate; f.type = "lowpass"; f.frequency.value = k === "ocean" ? 700 : 5200; s.connect(f).connect(g).connect(out); s.start(); stop.push(s);
+      if (k === "ocean") { const o = ac.createOscillator(), h = ac.createGain(); o.frequency.value = .1; h.gain.value = .45; g.gain.value = .55; o.connect(h).connect(g.gain); o.start(); stop.push(o) } }
+    this.on = { out, stop } } catch (e) {} },
+  stop() { const a = this.on; if (!a) return; this.on = null; try { const t = ac.currentTime; a.out.gain.cancelScheduledValues(t); a.out.gain.setValueAtTime(a.out.gain.value, t); a.out.gain.linearRampToValueAtTime(0, t + 1.2); a.stop.forEach(s => s.stop(t + 1.3)) } catch (e) {} } };
 const buzz = n => { try { navigator.vibrate?.(n) } catch (e) {} };
 const I = window.ICON = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7a4.3 4.3 0 017.5 2.8C19.5 15.4 12 20 12 20z"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg>',
   prev: '<svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg>', check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -29,8 +37,8 @@ const Player = window.Player = {
     P.total = P.steps.length; box.hidden = false; box.className = "p-" + path.id; $("#app").inert = true; document.body.classList.add("playing");
     paint(path, box); history.pushState({ play: 1 }, "");
     box.innerHTML = `<div class="pbar"><button class="ib" data-a="quit" aria-label="Leave routine">${I.x}</button><div class="prog" role="progressbar" aria-label="Routine progress" aria-valuemin="0" aria-valuemax="100">${P.steps.map(() => "<i><b></b></i>").join("")}</div><button class="ib" data-a="voice"></button></div><div class="stage"></div>`;
-    voiceBtn(); lock(); P.last = Date.now(); P.tm = setInterval(tick, 100); go(0) },
-  close(quiet) { if (!P) return; clearInterval(P.tm); try { speechSynthesis.cancel() } catch (e) {} P.wl?.release?.().catch(() => {}); const f = P.from; P = null;
+    voiceBtn(); lock(); Amb.start(S().amb); P.last = Date.now(); P.tm = setInterval(tick, 100); go(0) },
+  close(quiet) { if (!P) return; clearInterval(P.tm); Amb.stop(); try { speechSynthesis.cancel() } catch (e) {} P.wl?.release?.().catch(() => {}); const f = P.from; P = null;
     box.hidden = true; box.innerHTML = ""; $("#app").inert = false; document.body.classList.remove("playing"); if (!quiet) { App.draw(); f?.isConnected && f.focus() } },
   quit() { if (!P) return; if (P.over) { this.close(); return true }
     const was = P.paused; pause(true); App.sheet(`<h2>Leave this routine?</h2><p>It will not count toward your streak yet. You can start again any time.</p><button class="btn" data-x="stay">Keep going</button><button class="btn flat" data-x="leave">Leave</button>`,
@@ -40,7 +48,7 @@ const Player = window.Player = {
 const lock = async () => { try { if (navigator.wakeLock && P) P.wl = await navigator.wakeLock.request("screen") } catch (e) {} };
 document.addEventListener("visibilitychange", () => { if (!P) return; if (document.hidden) { if (P.cur && !P.over) pause(true) } else lock() });
 const voiceBtn = () => { const b = $('[data-a="voice"]', box); if (!b) return; b.innerHTML = S().voice ? I.voice : I.mute; b.setAttribute("aria-label", S().voice ? "Turn voice off" : "Turn voice on"); b.setAttribute("aria-pressed", S().voice) };
-const pause = v => { if (!P || P.over) return; P.paused = v; const b = $('[data-a="pause"]', box); if (b) { b.innerHTML = v ? I.play : I.pause; b.setAttribute("aria-label", v ? "Resume" : "Pause") } box.classList.toggle("paused", v); if (v) try { speechSynthesis.cancel() } catch (e) {} };
+const pause = v => { if (!P || P.over) return; P.paused = v; const b = $('[data-a="pause"]', box); if (b) { b.innerHTML = v ? I.play : I.pause; b.setAttribute("aria-label", v ? "Resume" : "Pause") } box.classList.toggle("paused", v); if (v) Amb.stop(); else if (!Amb.on) Amb.start(S().amb); if (v) try { speechSynthesis.cancel() } catch (e) {} };
 const stage = () => $(".stage", box);
 const controls = () => `<div class="ctl"><button class="ib big" data-a="prev" aria-label="Go back a step">${I.prev}</button><button class="play" data-a="pause" aria-label="Pause">${I.pause}</button><button class="ib big" data-a="next" aria-label="Skip this step">${I.next}</button></div>`;
 
@@ -76,7 +84,7 @@ const tick = () => { if (!P || P.over) return; const now = Date.now(), dt = Math
   const x = Math.ceil(left), c = x >= 60 ? Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0") : x + ""; if (n.textContent !== c) n.textContent = c; const [w, , f, i] = phase(t); if (br.textContent !== w) br.textContent = w;
   const e = i === 0 ? f : i === 1 ? 1 : i === 2 ? 1 - f : 0; $(".disc", box).style.transform = `scale(${(1 + e * .07).toFixed(3)})` };
 
-const finish = () => { P.over = true; const min = Math.max(1, Math.round(P.active / 60)), first = !Store.on(Store.day()); Store.finish(P.info.id, min); const k = Store.streak();
+const finish = () => { P.over = true; setTimeout(() => P?.over && Amb.stop(), 6000); const min = Math.max(1, Math.round(P.active / 60)), first = !Store.on(Store.day()); Store.finish(P.info.id, min); const k = Store.streak();
   [...$(".prog", box).children].forEach(x => x.firstChild.style.width = "100%"); const s = stage(); s.className = "stage s-end";
   s.innerHTML = `<div class="view"><div class="disc"></div><div class="figbox"></div></div><h2>Nicely done</h2><p class="sub">${P.info.n}, ${min} ${min === 1 ? "minute" : "minutes"}</p>${App.week()}
    <p class="stk">${first ? (k === 1 ? "Day 1 of a new streak." : "That makes " + k + " days in a row.") : "You already practiced today. This one is a bonus."}</p><div class="end"><button class="btn" data-a="done">Done</button>${Store.user ? "" : `<button class="btn flat" data-a="gsave">Save my streak with Google</button>`}</div>`;

@@ -8,7 +8,7 @@ A free yoga app with an animated guide. Pick a routine, follow the timer for a f
 
 ## What is inside
 
-Grounding, Bedtime, Wake up, Anxiety relief, Calmness and Energy. Each one has eight routines, from about 3 to 12 minutes, and all of them are open from the start. You can also build your own from the 45 poses.
+Grounding, Bedtime, Wake up, Anxiety relief, Calmness and Energy. Each one has ten routines, from about 3 to 12 minutes, and all of them are open from the start. You can also build your own from the 45 poses, keep favorites, and play rain, waves or a hum in the background.
 
 ## How it is made
 
