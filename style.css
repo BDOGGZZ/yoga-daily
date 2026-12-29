@@ -126,3 +126,6 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--fg);width:100%;max-wi
 .s-sit .say{font-size:22px;line-height:1.4;max-width:26ch;margin:6px auto 0;min-height:5.6em;text-wrap:balance}@media(prefers-reduced-motion:no-preference){.say.in{animation:sayin 1.4s ease-out}@keyframes sayin{from{opacity:0}}}
 #tabs button{max-width:150px}
 .btns.two .btn{margin:0;min-height:48px}
+/* the circle never grows past its own space, so it cannot cover the countdown on a short phone */
+.s-pose .view{container-type:size}.s-pose .figbox{max-width:min(420px,136cqh)}.s-pose .disc{width:min(82cqw,94cqh,330px)}
+.fig .wall,.fig .seat{stroke:#7f7694}
